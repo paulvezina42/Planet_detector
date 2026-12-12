@@ -67,7 +67,9 @@
                 nom: "Mars",
                 gravite: 3.71,
                 image: "images/mars.jpg",
-                texte: "Vous vous trouvez actuellement sur Mars, la planète rouge !"
+                texte: `Vous vous trouvez actuellement sur Mars!.<br>
+                        C'est un peu comme la Terre, mais en plus nul.<br>
+                        Vous mourrez rapidement d'asphyxie, du froid extrême, du différentiel de pression et des radiations de l'espace.`
             },
 
             {
@@ -75,7 +77,8 @@
                 gravite: 24.79,
                 image: "images/jupiter.jpg",
                 texte: `Vous vous trouvez actuellement sur Jupiter.<br>
-                        la plus grande planète du système solaire !"`
+                        la plus grande planète du système solaire !<br
+                        Vous mourrez.`
             },
 
             {
@@ -95,6 +98,15 @@
                         Si ce n'est pas la pression atmosphérique 93 fois plus grande
                         que celle sur Terre, c'est la chaleur extrême de 450 °C
                         qui aura tôt fait de venir à bout de votre pauvre personne!`
+            },
+
+            {
+                nom: "Néptune",
+                gravite: 11.15,
+                image: "images/neptune.jpg",
+                texte: `Vous vous trouvez actuellement sur Néptune.<br>
+                        Bel essai! Avec une accélération gravitationnelle de 11,15 m/s², vous êtes relativement proche de celle de la Terre!
+                        Neptune a les vents les plus rapides du système solaire. Dans une bourasque de vent très violente, vous explosez, gelez et déchirez en même temps!!!.`
             }
         ];
 
@@ -139,9 +151,9 @@
             
             if (plusProche.nom === "Terre") {
             
-                let erreurRelative = Math.abs(valeur - 9.81) / 9.81;
+                let erreurRelative = Math.abs(valeur - 9.80665) / 9.80665;
             
-                precision = Math.max(0, (1 - erreurRelative) * 100).toFixed(2) + " %";
+                precision = Math.max(0, (1 - erreurRelative) * 100).toFixed(2) + " %.";
             
             }
             
