@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Exploration gravitationnelle</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            text-align: center;
+            padding: 30px;
+            background-color: #f0f4f8;
+        }
+
+        input {
+            padding: 10px;
+            font-size: 18px;
+            width: 150px;
+        }
+
+        button {
+            padding: 10px 20px;
+            font-size: 18px;
+            cursor: pointer;
+        }
+
+        #resultat {
+            margin-top: 30px;
+        }
+
+        #resultat img {
+            width: 250px;
+            max-width: 100%;
+        }
+    </style>
+</head>
+
+<body>
+
+    <h1>Exploration gravitationnelle</h1>
+
+    <p>Entre une accélération gravitationnelle (m/s²) :</p>
+
+    <input type="text" id="gravite" placeholder="Ex. 9,81">
+
+    <button onclick="soumettre()">Soumettre</button>
+
+    <div id="resultat"></div>
+
+    <script>
+
+        // Dictionnaire des astres
+
+        const astres = [
+            {
+                nom: "Terre",
+                gravite: 9.81,
+                image: "images/terre.jpg",
+                texte: "Bienvenue sur Terre !"
+            },
+
+            {
+                nom: "Mars",
+                gravite: 3.71,
+                image: "images/mars.jpg",
+                texte: "Bienvenue sur Mars, la planète rouge !"
+            },
+
+            {
+                nom: "Jupiter",
+                gravite: 24.79,
+                image: "images/jupiter.jpg",
+                texte: "Bienvenue sur Jupiter, la plus grande planète du système solaire !"
+            }
+        ];
+
+
+        function soumettre() {
+
+            // Lire la valeur entrée
+
+            let entree = document.getElementById("gravite").value;
+
+            // Accepter les virgules décimales
+            entree = entree.trim().replace(",", ".");
+
+            const valeur = Number(entree);
+
+            if (entree === "" || !Number.isFinite(valeur) || valeur < 0) {
+                alert("Entre une valeur numérique positive valide.");
+                return;
+            }
+
+            // Chercher l'astre le plus proche
+
+            let plusProche = astres[0];
+
+            let differenceMin = Math.abs(valeur - astres[0].gravite);
+
+            for (let astre of astres) {
+
+                let difference = Math.abs(valeur - astre.gravite);
+
+                if (difference < differenceMin) {
+
+                    differenceMin = difference;
+                    plusProche = astre;
+
+                }
+            }
+
+            // Afficher le résultat
+
+            document.getElementById("resultat").innerHTML = `
+                <h2>${plusProche.nom}</h2>
+
+                <img src="${plusProche.image}" alt="${plusProche.nom}">
+
+                <p>${plusProche.texte}</p>
+            `;
+        }
+
+    </script>
+
+</body>
+</html>
