@@ -59,7 +59,8 @@
                 nom: "Terre",
                 gravite: 9.81,
                 image: "images/terre.jpg",
-                texte: "Bienvenue sur Terre !"
+                texte: `Vous vous trouvez actuellement sur... Terre!.<br>
+                        Quelle surprise!!! Votre précision est de"`
             },
 
             {
@@ -132,15 +133,28 @@
                 }
             }
 
+            // Calculer la précision pour la Terre
+ 
+            let precision = "";
+            
+            if (plusProche.nom === "Terre") {
+            
+                let erreurRelative = Math.abs(valeur - 9.81) / 9.81;
+            
+                precision = Math.max(0, (1 - erreurRelative) * 100).toFixed(2) + " %";
+            
+            }
+            
             // Afficher le résultat
-
+            
             document.getElementById("resultat").innerHTML = `
                 <h2>${plusProche.nom}</h2>
-
+            
                 <img src="${plusProche.image}" alt="${plusProche.nom}">
-
-                <p>${plusProche.texte}</p>
-            `;
+            
+                <p>${plusProche.texte} ${precision}</p>
+         `;
+        
         }
 
     </script>
